@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+    <CstmrCdtTrfInitn>
+        <GrpHdr>
+            <MsgId>FEDNOW-20231026-0001</MsgId>
+            <CreDtTm>2023-10-26T14:30:00</CreDtTm>
+        </GrpHdr>
+        <CdtTrfTxInf>
+            <PmtId>
+                <InstrId>INSTR-123456</InstrId>
+                <EndToEndId>E2E-987654321</EndToEndId>
+            </PmtId>
+            <Dbtr>
+                <Nm>Acme Corporation US</Nm>
+            </Dbtr>
+            <Cdtr>
+                <Nm>Wayne Enterprises LLC</Nm>
+            </Cdtr>
+            <Amt Ccy="USD">150000.00</Amt>
+        </CdtTrfTxInf>
+    </CstmrCdtTrfInitn>
+</Document>
