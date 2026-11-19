@@ -1,0 +1,75 @@
+{
+  "manifest_version": 1,
+  "implementation_stage": "phase-1-structural-foundation",
+  "capabilities": [
+    {
+      "id": "legacy-demo-validation",
+      "status": "implemented",
+      "scope": "illustrative-schema-only",
+      "payment_submission": false,
+      "settlement": false,
+      "conformance": false
+    },
+    {
+      "id": "mock-screening-example",
+      "status": "implemented",
+      "scope": "synthetic-substring-example"
+    },
+    {
+      "id": "validation-context-contract",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "structural-demo; embedded resource limits are not hard isolation"
+    },
+    {
+      "id": "bounded-parser",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "structural-demo; embedded resource limits are not hard isolation"
+    },
+    {
+      "id": "generic-credit-transfer-v1",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "asynchronous-simulator",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "signature-verification",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "signing",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "validation-http",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "fednow-connector",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "one-shot-isolated-runner",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "wall-time watchdog; Linux memory cap optional and awaiting Linux evidence"
+    }
+  ],
+  "generic_targets": {
+    "messages": [
+      "pacs.008.001.08",
+      "pacs.002.001.10"
+    ],
+    "artifacts_verified": false,
+    "distribution_verified": false
+  }
+}

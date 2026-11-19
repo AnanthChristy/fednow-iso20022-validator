@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pinned uv
+        run: python -m pip install uv==0.12.19
+      - name: Install locked development environment
+        run: uv sync --locked --python ${{ matrix.python }}
+      - name: Lint and format
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+      - name: Baseline tests
+        run: uv run --locked pytest
+      - name: Build distributions
+        run: uv build --no-build-isolation
+      - name: Install wheel outside checkout
+        shell: bash
+        run: |
+          uv venv "$RUNNER_TEMP/wheel-check" --python ${{ matrix.python }}
+          uv export --locked --no-dev --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/runtime-requirements.txt"
+          uv pip install --python "$RUNNER_TEMP/wheel-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_installed.py" "$GITHUB_WORKSPACE/data/samples/valid_payment.xml"
+      - name: Check repository hygiene
+        run: |
+          test -z "$(git ls-files '*__pycache__*' '*.pyc')"

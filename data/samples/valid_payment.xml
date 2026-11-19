@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Legacy demo fixture only; NOT a valid FedNow payment. -->
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
     <CstmrCdtTrfInitn>
         <GrpHdr>

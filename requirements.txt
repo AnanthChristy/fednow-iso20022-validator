@@ -1,1 +1,2 @@
-lxml>=4.9.0
+# Compatibility installation; development environments use uv sync --locked.
+-e .
