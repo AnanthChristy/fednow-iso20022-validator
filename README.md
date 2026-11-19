@@ -1,13 +1,15 @@
-# FedNow integration toolkit — Phase 1 structural foundation
+# FedNow integration toolkit — Phase 2 generic ISO SDK
 
-This repository contains an early modular XML-validation SDK and a planned local
-asynchronous simulator. **Today it only validates XML against an illustrative
-legacy schema.** It does not establish ISO 20022 or FedNow conformance, perform
-OFAC/AML screening, send payments, record audit events, or settle funds.
+The SDK validates unsigned document structure against official generic ISO schemas
+for `pacs.008.001.08` and `pacs.002.001.10`, with a separate illustrative legacy demo.
+It includes a small builder subset and an administrator-only local snapshot store.
+It does not establish FedNow conformance, screen parties, send payments or settle funds.
+External code-list membership and business usage rules are not checked.
 
-The bundled schema is not an official ISO or FedNow schema. Even the legacy file
-named `valid_payment.xml` is only valid against this demo schema. Use synthetic
-local files only; embedded calls have input/structure limits but no hard CPU/memory guarantee.
+The official schemas live in the independently versioned
+[`fednow-iso20022-schemas`](packages/iso-schemas/README.md) package, pinned by the SDK.
+They retain their third-party license; project code remains MIT licensed.
+See [Phase 2 usage and limitations](docs/phase-2.md).
 
 ## Run the demo
 
@@ -49,11 +51,10 @@ uv sync --locked
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked pytest
-uv build --no-build-isolation
+uv build --all-packages --no-build-isolation
 ```
 
-`uv.lock` pins development/runtime resolution. The SDK scaffold depends only on
-lxml; server and database frameworks are not runtime dependencies. CI tests
+`uv.lock` pins development/runtime resolution. The SDK depends on lxml and the pinned schema package; server and database frameworks are not runtime dependencies. CI tests
 Python 3.12 and 3.13, lint, source tests, wheel installation outside the checkout,
 and absence of server/database dependencies. These are development checks, not
 FedNow certification.
@@ -67,14 +68,12 @@ FedNow certification.
 - [Artifact verification inventory](docs/artifact-inventory.md)
 
 Phase 1 implements the structural validation-result contract, bounded parser
-preflight, bundle-only schema resolver and one-shot isolated runner. Generic ISO
-profiles, signatures, simulator, HTTP service, and connector remain unimplemented.
-Generic schema artifacts and redistribution evidence must be verified before
-profile implementation. Exact FedNow behavior requires authorized current
+preflight, bundle-only schema resolver and one-shot isolated runner. Generic ISO profiles and builders are implemented. Signatures, simulator, HTTP
+service, and connector remain unimplemented. Exact FedNow behavior requires authorized current
 specifications and a partner environment.
 
-Original project code remains MIT licensed. Third-party schemas are not included
-or relicensed by this scaffold. Package publication and network deployment are
+Original project code remains MIT licensed. Bundled third-party schemas retain their own terms; see
+[third-party notices](THIRD_PARTY_NOTICES.md). Package publication and network deployment are
 not part of Phase 0.
 
 ## Phase 1 usage and module boundaries
@@ -99,8 +98,8 @@ handlers are implemented yet.
 The parser rejects DTDs and enforces byte, depth, element, text and attribute limits
 before tree validation. Schema resolution uses only verified bytes supplied in an
 administrator-trusted snapshot. No profile auto-download, arbitrary runtime code,
-or external schema resolution occurs. The only bundled profile remains the
-illustrative legacy demo; schema hashes do not establish trust or conformance.
+or external schema resolution occurs. The generic profiles and illustrative demo are selected explicitly; schema hashes
+do not establish trust or conformance.
 
 The isolated runner starts one spawned child per call, bounds output, and terminates
 and reaps timed-out workers. It is not a global concurrency limiter or server pool.

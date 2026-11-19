@@ -94,9 +94,11 @@ class ValidationService:
             return result_for(profile, context, tuple(checks), policy_digest=self._limits.digest)
         try:
             self._schemas.validate(document, profile, self._limits)
-            checks.append(Check("schema", Status.PASS))
+            checks.append(Check("schema", Status.PASS, source_version=profile.rule_version))
         except ValidationFailure as error:
-            checks.append(Check("schema", error.status, error.code))
+            checks.append(
+                Check("schema", error.status, error.code, source_version=profile.rule_version)
+            )
         except Exception:
             checks.append(Check("schema", Status.ERROR, Code.INTERNAL_ERROR))
         return result_for(profile, context, tuple(checks), policy_digest=self._limits.digest)

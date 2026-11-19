@@ -27,15 +27,15 @@ jobs:
       - name: Baseline tests
         run: uv run --locked pytest
       - name: Build distributions
-        run: uv build --no-build-isolation
+        run: uv build --all-packages --no-build-isolation
       - name: Install wheel outside checkout
         shell: bash
         run: |
           uv venv "$RUNNER_TEMP/wheel-check" --python ${{ matrix.python }}
-          uv export --locked --no-dev --no-emit-project --no-hashes --output-file "$RUNNER_TEMP/runtime-requirements.txt"
+          uv export --locked --no-dev --no-emit-workspace --no-hashes --output-file "$RUNNER_TEMP/runtime-requirements.txt"
           uv pip install --python "$RUNNER_TEMP/wheel-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/*.whl
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_installed.py" "$GITHUB_WORKSPACE/data/samples/valid_payment.xml"
+          "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_installed.py" "$GITHUB_WORKSPACE/data/samples/valid_payment.xml" "$GITHUB_WORKSPACE/tests/fixtures/generic/transfer.xml"
       - name: Check repository hygiene
         run: |
           test -z "$(git ls-files '*__pycache__*' '*.pyc')"

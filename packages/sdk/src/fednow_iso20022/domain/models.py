@@ -60,7 +60,7 @@ class Check:
     code: Code = Code.OK
     required: bool = True
     path: str | None = None
-    source_version: str = "phase1-demo-v1"
+    source_version: str = "sdk-structural-v1"
 
     def __post_init__(self):
         if not isinstance(self.status, Status) or not isinstance(self.code, Code):
@@ -181,6 +181,8 @@ class ProfileSnapshot:
     scope: str = "demo-structure"
     rule_version: str = "phase1-demo-v1"
     requires_evaluation_time: bool = False
+    source_digest: str = ""
+    policy_version: str = "structural-v1"
     excluded_checks: tuple[str, ...] = (
         "FedNow conformance",
         "signature verification",
@@ -204,7 +206,13 @@ class ProfileSnapshot:
             raise ValueError("Invalid schema asset inventory")
         if any(
             not isinstance(value, str) or len(value) > 128
-            for value in (self.id, self.version, self.rule_version)
+            for value in (
+                self.id,
+                self.version,
+                self.rule_version,
+                self.source_digest,
+                self.policy_version,
+            )
         ):
             raise ValueError("Invalid profile metadata")
         if (

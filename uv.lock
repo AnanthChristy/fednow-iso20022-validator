@@ -2,6 +2,12 @@ version = 1
 revision = 3
 requires-python = ">=3.12"
 
+[manifest]
+members = [
+    "fednow-iso20022",
+    "fednow-iso20022-schemas",
+]
+
 [[package]]
 name = "build"
 version = "1.6.1"
@@ -30,6 +36,7 @@ name = "fednow-iso20022"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "fednow-iso20022-schemas" },
     { name = "lxml" },
 ]
 
@@ -42,7 +49,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "lxml", specifier = ">=5.3,<7" }]
+requires-dist = [
+    { name = "fednow-iso20022-schemas", editable = "packages/iso-schemas" },
+    { name = "lxml", specifier = ">=5.3,<7" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -51,6 +61,11 @@ dev = [
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.9,<1" },
 ]
+
+[[package]]
+name = "fednow-iso20022-schemas"
+version = "1.0.0"
+source = { editable = "packages/iso-schemas" }
 
 [[package]]
 name = "hatchling"

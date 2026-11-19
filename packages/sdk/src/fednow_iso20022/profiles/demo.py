@@ -1,4 +1,4 @@
-"""Explicitly illustrative profile; no generic ISO/FedNow assets are bundled."""
+"""Explicitly illustrative profile; separate from the official generic ISO profiles."""
 
 from hashlib import sha256
 from importlib.resources import files

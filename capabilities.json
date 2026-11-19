@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "implementation_stage": "phase-1-structural-foundation",
+  "implementation_stage": "phase-2-generic-structural-sdk",
   "capabilities": [
     {
       "id": "legacy-demo-validation",
@@ -29,8 +29,9 @@
     },
     {
       "id": "generic-credit-transfer-v1",
-      "status": "planned",
-      "enabled": false
+      "status": "implemented",
+      "enabled": true,
+      "scope": "unsigned generic XSD structure; no external code membership or FedNow conformance"
     },
     {
       "id": "asynchronous-simulator",
@@ -69,7 +70,9 @@
       "pacs.008.001.08",
       "pacs.002.001.10"
     ],
-    "artifacts_verified": false,
-    "distribution_verified": false
+    "artifacts_verified": true,
+    "distribution_verified": true,
+    "distribution_basis": "Unmodified royalty-free distribution under bundled SWIFT terms; see THIRD_PARTY_NOTICES.md",
+    "schema_package": "fednow-iso20022-schemas==1.0.0"
   }
 }

@@ -78,7 +78,8 @@ def test_cli_error_does_not_disclose_values(tmp_path):
 
 def test_capability_manifest_does_not_enable_planned_work():
     manifest = json.loads((ROOT / "capabilities.json").read_text())
-    assert not manifest["generic_targets"]["artifacts_verified"]
+    assert manifest["generic_targets"]["artifacts_verified"]
+    assert manifest["generic_targets"]["distribution_verified"]
     for capability in manifest["capabilities"]:
         if capability["status"] == "planned":
             assert capability["enabled"] is False

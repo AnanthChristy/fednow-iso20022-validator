@@ -1,2 +1,3 @@
 # Compatibility installation; development environments use uv sync --locked.
+-e ./packages/iso-schemas
 -e .

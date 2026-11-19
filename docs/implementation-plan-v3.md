@@ -435,3 +435,26 @@ Parent-side policy metadata records the configured policy even when the caller
 supplies a mismatched digest; the submitted digest remains in the context. Worker
 results must match the request's context, scope, profile/policy, exclusions and
 version metadata. Runtime allocation errors are controlled, without native details.
+
+
+## Phase 2 implementation decisions — 2026-11-18
+
+ADR-008 refines the Phase 2 implementation without changing generic-only scope:
+
+- Official generic XSDs and their full license/provenance manifest reside in an
+  independently versioned `fednow-iso20022-schemas` distribution. SDK pins 1.0.0;
+  upgrades require explicit source/hash/permission review and test evidence.
+- Profiles identify an exact message version; manifest, assets, policy/rule versions
+  and exclusions contribute to immutable snapshot identity. Runtime input-limit
+  policy remains separately pinned in validation context.
+- Initial POSIX administrator store has atomic activation, pinned immutable objects,
+  bounded reads and no cache or automatic garbage collection. Existing snapshots
+  are retained. Reference-counted eviction is deferred until a bounded service cache
+  exists; this local implementation makes no service quota or crash-durability claim.
+- Builders cover one transfer or one transaction status report, with explicit IDs,
+  time, Decimal and status fields. They use domain DTOs and a schema-validator port.
+  They do not infer acceptance or settlement. External code-list membership and
+  simulator status mappings remain disabled pending separate semantic sources.
+- CI builds both distributions and tests installed wheels outside the checkout.
+  Exact official bytes, independent fixtures, negative and semantic mutations,
+  activation/tampering and package isolation form the Phase 2 regression evidence.
