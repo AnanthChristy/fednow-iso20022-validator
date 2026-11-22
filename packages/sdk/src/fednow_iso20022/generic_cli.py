@@ -19,6 +19,21 @@ def main(argv=None):
     parser.add_argument("--capabilities", action="store_true")
     parser.add_argument("--isolated", action="store_true")
     args = parser.parse_args(argv)
+    if not args.capabilities and (not args.xml_path or not args.profile):
+        parser.error("xml_path and --profile are required")
+    try:
+        profiles = {
+            name: generic_profile(name)
+            for name in (MESSAGE_IDS if args.capabilities else (args.profile,))
+        }
+    except (OSError, ValueError):
+        # No valid snapshot exists, so do not invent a digest or ValidationResult.
+        print(
+            json.dumps(
+                {"outcome": "error", "code": "SCHEMA_CONFIGURATION", "scope": "document-structure"}
+            )
+        )
+        return 1
     if args.capabilities:
         print(
             json.dumps(
@@ -26,19 +41,17 @@ def main(argv=None):
                     "profiles": [
                         {
                             "message": name,
-                            "digest": generic_profile(name).digest,
-                            "scope": "document-structure",
+                            "digest": profile.digest,
+                            "scope": profile.scope,
                             "fednow_conformance": False,
                         }
-                        for name in MESSAGE_IDS
+                        for name, profile in profiles.items()
                     ]
                 }
             )
         )
         return 0
-    if not args.xml_path or not args.profile:
-        parser.error("xml_path and --profile are required")
-    profile, limits = generic_profile(args.profile), Limits()
+    profile, limits = profiles[args.profile], Limits()
     context = ValidationContext(profile.digest, limits.digest)
     try:
         path = Path(args.xml_path)

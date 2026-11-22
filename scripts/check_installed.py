@@ -5,13 +5,21 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
+from datetime import datetime, timezone
+from decimal import Decimal
 from importlib.metadata import requires, version
 from importlib.resources import files
 from pathlib import Path
 
 import fednow_iso20022
+from fednow_iso20022.builders.generic import GenericMessageBuilder
 from fednow_iso20022.demo import validate_demo
+from fednow_iso20022.domain.generic_contract import SCHEMA_RELEASE
+from fednow_iso20022.domain.messages import CreditTransfer, TransactionStatus
 from fednow_iso20022.profiles.generic import generic_profile
+from fednow_iso20022.profiles.store import SnapshotStore
+from fednow_iso20022.validation.schema import BundledSchemaValidator
 from fednow_iso20022_schemas import MESSAGE_IDS, schema_bytes
 
 assert fednow_iso20022.__version__ == version("fednow-iso20022")
@@ -52,7 +60,7 @@ assert "FedNow conformance" in payload["excluded_checks"]
 print("Installed wheel: structured isolated CLI passed.")
 
 
-assert version("fednow-iso20022-schemas") == "1.0.0"
+assert version("fednow-iso20022-schemas") == SCHEMA_RELEASE
 assert not requires("fednow-iso20022-schemas")
 for message in MESSAGE_IDS:
     assert generic_profile(message).assets[0].content == schema_bytes(message)
@@ -82,3 +90,46 @@ if len(sys.argv) > 2:
     assert payload["scope"] == "document-structure"
     assert payload["rule_version"] == "generic-xsd-only-v1"
     print("Installed wheels: isolated official-schema validation passed.")
+
+
+# Exercise both builders and the local store against installed resources only.
+with tempfile.TemporaryDirectory() as directory:
+    validator = BundledSchemaValidator()
+    store = SnapshotStore(Path(directory), validator)
+    transfer_profile, status_profile = [generic_profile(message) for message in MESSAGE_IDS]
+    store.activate(store.stage(transfer_profile))
+    pinned = store.current()
+    store.activate(store.stage(status_profile))
+    assert pinned == transfer_profile
+    assert store.current() == status_profile
+    created_at = datetime(2026, 11, 21, tzinfo=timezone.utc)
+    builder = GenericMessageBuilder(validator)
+    assert builder.build(
+        CreditTransfer(
+            "wheel-transfer",
+            created_at,
+            "wheel-e2e",
+            Decimal("1.23"),
+            "USD",
+            "Synthetic Debtor",
+            "TESTUS33XXX",
+            "Synthetic Creditor",
+            "DEMOUS44XXX",
+            "CLRG",
+            "SLEV",
+        ),
+        pinned,
+    )
+    assert builder.build(
+        TransactionStatus(
+            "wheel-status",
+            created_at,
+            "wheel-transfer",
+            "pacs.008.001.08",
+            "wheel-e2e",
+            "RJCT",
+            "SYNTHETIC_REASON",
+        ),
+        status_profile,
+    )
+print("Installed wheels: transfer/status builders and pinned snapshot activation passed.")

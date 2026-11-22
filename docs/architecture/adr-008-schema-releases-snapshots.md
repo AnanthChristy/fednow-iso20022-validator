@@ -52,3 +52,16 @@ Independent XSD fixtures, exact official byte hashes, serialization field checks
 concurrent activation, tamper/symlink rejection, pinned snapshot survival and
 installed-wheel resource tests cover this decision. Generic structural validation
 excludes external code membership, business rules, signatures and FedNow conformance.
+
+## Review hardening — 2026-11-21
+
+The Phase 2 review adds explicit supported release/rule/policy constants in the
+SDK's domain contract. Builders and profile composition fail closed on unsupported
+versions; the schema package itself remains unchanged at 1.0.0. The contract and
+SDK dependency pin must be updated together in a reviewed schema upgrade.
+
+Snapshot roots are fixed as absolute paths at construction. Content-addressed files
+publish once using local POSIX hard-link semantics; existing entries are verified,
+never overwritten or silently repaired. Activation rechecks schema compilation
+before atomically replacing the active pointer. See the Phase 2 review for tests
+and remaining administrator/filesystem assumptions.

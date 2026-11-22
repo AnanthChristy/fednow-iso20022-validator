@@ -458,3 +458,12 @@ ADR-008 refines the Phase 2 implementation without changing generic-only scope:
 - CI builds both distributions and tests installed wheels outside the checkout.
   Exact official bytes, independent fixtures, negative and semantic mutations,
   activation/tampering and package isolation form the Phase 2 regression evidence.
+
+### Phase 2 review gate — 2026-11-21
+
+The six findings in `docs/reviews/phase-2-adversarial-review.md` are fixed with
+regressions: builder text preservation, supported release/rule/policy gating,
+compilation before activation, publish-once snapshot files, stable store roots and
+structured CLI configuration failures. Schema release 1.0.0 bytes and metadata
+remain unchanged. Fresh installed-wheel checks now include builders and snapshots.
+Phase 3 is not started; existing service isolation and Linux evidence gates remain.

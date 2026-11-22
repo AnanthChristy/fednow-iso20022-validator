@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from xml.etree.ElementTree import Element, SubElement, tostring
 
+from ..domain.generic_contract import POLICY_VERSION, RULE_VERSION, SCHEMA_RELEASE
 from ..domain.messages import CreditTransfer, TransactionStatus
 from ..domain.models import Limits, ParsedMessage, ProfileSnapshot
 from ..ports import SchemaValidator
@@ -40,6 +41,9 @@ class GenericMessageBuilder:
             profile.id != "generic-credit-transfer-v1/" + message_type
             or profile.root_schema != message_type + ".xsd"
             or profile.scope != "document-structure"
+            or profile.version != SCHEMA_RELEASE
+            or profile.rule_version != RULE_VERSION
+            or profile.policy_version != POLICY_VERSION
         ):
             raise ValueError("Builder/profile version mismatch")
         document = Element("Document", xmlns="urn:iso:std:iso:20022:tech:xsd:" + message_type)
@@ -84,6 +88,10 @@ class GenericMessageBuilder:
             if message.proprietary_reason is not None:
                 reason = SubElement(SubElement(tx, "StsRsnInf"), "Rsn")
                 _text(reason, "Prtry", message.proprietary_reason)
-        content = tostring(document, encoding="utf-8", xml_declaration=True)
+        # XML parsers normalize literal CR/CRLF. Character references preserve the
+        # caller's exact text (including IDs and reasons) across the wire.
+        content = tostring(document, encoding="utf-8", xml_declaration=True).replace(
+            b"\r", b"&#13;"
+        )
         self.validator.validate(ParsedMessage(content), profile, Limits())
         return content

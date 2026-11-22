@@ -29,7 +29,7 @@ def _digest(value):
 
 class SnapshotStore:
     def __init__(self, root: Path, validator: SchemaValidator):
-        self.root = Path(root)
+        self.root = Path(root).absolute()
         self.validator = validator
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         if self.root.is_symlink() or not self.root.is_dir():
@@ -45,7 +45,7 @@ class SnapshotStore:
             raise ValueError("Snapshot exceeds storage budget")
         return content
 
-    def _write(self, name: str, content: bytes):
+    def _write(self, name: str, content: bytes, *, replace_existing: bool = True):
         fd, temporary = tempfile.mkstemp(prefix=".staging-", dir=self.root)
         try:
             with os.fdopen(fd, "wb") as stream:
@@ -53,11 +53,16 @@ class SnapshotStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             os.chmod(temporary, 0o400)
-            os.replace(temporary, self.root / name)
+            if replace_existing:
+                os.replace(temporary, self.root / name)
+            else:
+                # Publish once, atomically. Never overwrite an existing digest path,
+                # including a dangling symlink or a concurrently published snapshot.
+                os.link(temporary, self.root / name)
         finally:
             Path(temporary).unlink(missing_ok=True)
 
-    def stage(self, profile: ProfileSnapshot) -> str:
+    def _verify(self, profile: ProfileSnapshot) -> None:
         if (
             len(profile.assets) > 16
             or sum(len(a.content) for a in profile.assets) > 4 * 1024 * 1024
@@ -69,6 +74,9 @@ class SnapshotStore:
         except ValidationFailure as error:
             if error.code != Code.INVALID_STRUCTURE:
                 raise ValueError("Snapshot schema compilation failed") from None
+
+    def stage(self, profile: ProfileSnapshot) -> str:
+        self._verify(profile)
         record = asdict(profile)
         for asset in record["assets"]:
             asset["content"] = base64.b64encode(asset["content"]).decode("ascii")
@@ -76,10 +84,10 @@ class SnapshotStore:
         if len(payload) > _MAX_FILE:
             raise ValueError("Snapshot exceeds storage budget")
         name = profile.digest + ".json"
-        if (self.root / name).exists():
+        try:
+            self._write(name, payload, replace_existing=False)
+        except FileExistsError:
             self.load(profile.digest)  # Never silently repair tampered content.
-        else:
-            self._write(name, payload)
         return profile.digest
 
     def load(self, digest: str) -> ProfileSnapshot:
@@ -100,7 +108,7 @@ class SnapshotStore:
         return profile
 
     def activate(self, digest: str) -> None:
-        self.load(digest)
+        self._verify(self.load(digest))
         self._write("active", _digest(digest).encode("ascii"))
 
     def current(self) -> ProfileSnapshot:

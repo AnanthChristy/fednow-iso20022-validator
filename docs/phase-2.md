@@ -53,3 +53,16 @@ CPU/memory ceiling; the one-shot runner provides the existing watchdog boundary.
 
 Phase 3/service guarantees, semantic status mappings and FedNow integration remain
 separate implementation gates. Linux-specific resource-cap evidence requires Linux CI.
+
+## Adversarial review corrections
+
+[Phase 2 review](reviews/phase-2-adversarial-review.md) records six corrected issues
+and regression evidence. Builder release/rule/policy compatibility is explicit;
+XML text round-trips without carriage-return loss. The store captures its root
+independently of later working-directory changes, requires a local POSIX filesystem
+with hard-link support for publish-once snapshots, and recompiles before activation.
+
+If the generic CLI cannot load a verified profile, it emits a minimal JSON object
+with outcome `error`, code `SCHEMA_CONFIGURATION` and scope `document-structure`,
+and returns 1. This configuration error has no profile digest or validation checks;
+it is not a full ValidationResult. Both validation and capability discovery use it.
