@@ -46,4 +46,5 @@ Real monotonic time controls job watchdogs, session expiry, shutdown, and quotas
 External sender and receiver clients must drive their own workflows. Tests cover lost receipt/retry, protocol duplicate versus transport retry, response-correlation failures, multiple clients racing reset/advance, late child completion, queue full, slow consumer, cursor gaps, and worker death. No response from an old generation may mutate the new one. Compare deterministic transcripts, not only final success flags.
 
 
-Status: adopted design; not an implemented capability.
+Status: implemented for generic local exercises in Phase 3. ADR-009 records concrete
+limits and supported transport; Linux cap evidence requires Linux CI.

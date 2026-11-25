@@ -17,6 +17,7 @@ fednow-validate = "fednow_iso20022.generic_cli:main"
 
 [dependency-groups]
 dev = [
+    "fednow-simulator==0.1.0",
     "build>=1.2,<2",
     "hatchling>=1.27,<2",
     "pytest>=8,<10",
@@ -37,7 +38,8 @@ line-length = 100
 select = ["E", "F", "I"]
 
 [tool.uv.workspace]
-members = ["packages/iso-schemas"]
+members = ["packages/iso-schemas", "packages/simulator"]
 
 [tool.uv.sources]
 fednow-iso20022-schemas = { workspace = true }
+fednow-simulator = { workspace = true }

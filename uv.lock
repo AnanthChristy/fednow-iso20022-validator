@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 members = [
     "fednow-iso20022",
     "fednow-iso20022-schemas",
+    "fednow-simulator",
 ]
 
 [[package]]
@@ -43,6 +44,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "build" },
+    { name = "fednow-simulator" },
     { name = "hatchling" },
     { name = "pytest" },
     { name = "ruff" },
@@ -57,6 +59,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "build", specifier = ">=1.2,<2" },
+    { name = "fednow-simulator", editable = "packages/simulator" },
     { name = "hatchling", specifier = ">=1.27,<2" },
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.9,<1" },
@@ -66,6 +69,17 @@ dev = [
 name = "fednow-iso20022-schemas"
 version = "1.0.0"
 source = { editable = "packages/iso-schemas" }
+
+[[package]]
+name = "fednow-simulator"
+version = "0.1.0"
+source = { editable = "packages/simulator" }
+dependencies = [
+    { name = "fednow-iso20022" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "fednow-iso20022", editable = "." }]
 
 [[package]]
 name = "hatchling"

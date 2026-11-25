@@ -1,8 +1,10 @@
-# FedNow integration toolkit — Phase 2 generic ISO SDK
+# FedNow integration toolkit — Phase 3 generic ISO SDK and local simulator
 
 The SDK validates unsigned document structure against official generic ISO schemas
 for `pacs.008.001.08` and `pacs.002.001.10`, with a separate illustrative legacy demo.
 It includes a small builder subset and an administrator-only local snapshot store.
+A separate local asynchronous simulator supports authenticated sender/receiver exercises;
+see [Phase 3 quickstart](docs/phase-3.md).
 It does not establish FedNow conformance, screen parties, send payments or settle funds.
 External code-list membership and business usage rules are not checked.
 
@@ -68,8 +70,9 @@ FedNow certification.
 - [Artifact verification inventory](docs/artifact-inventory.md)
 
 Phase 1 implements the structural validation-result contract, bounded parser
-preflight, bundle-only schema resolver and one-shot isolated runner. Generic ISO profiles and builders are implemented. Signatures, simulator, HTTP
-service, and connector remain unimplemented. Exact FedNow behavior requires authorized current
+preflight, bundle-only schema resolver and one-shot isolated runner. Generic ISO profiles, builders and the local simulator are implemented. Signature
+verification, the optional standalone validation HTTP service and a FedNow connector
+remain unimplemented. Exact FedNow behavior requires authorized current
 specifications and a partner environment.
 
 Original project code remains MIT licensed. Bundled third-party schemas retain their own terms; see
@@ -92,8 +95,7 @@ JSON distinguishes invalid, error and incomplete results.
 [ADR-007](docs/architecture/adr-007-module-interfaces-cqrs.md) defines SDK ports and
 future lightweight simulator CQRS. Domain and application modules do not import
 XML libraries, HTTP frameworks, databases or concrete execution adapters. Parser
-and schema adapters can be replaced through tested interfaces. No simulator CQRS
-handlers are implemented yet.
+and schema adapters can be replaced through tested interfaces. Simulator CQRS handlers now use a separate immutable SnapshotReader port; see ADR-009.
 
 The parser rejects DTDs and enforces byte, depth, element, text and attribute limits
 before tree validation. Schema resolution uses only verified bytes supplied in an

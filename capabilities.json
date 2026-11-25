@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "implementation_stage": "phase-2-generic-structural-sdk",
+  "implementation_stage": "phase-3-local-generic-simulator",
   "capabilities": [
     {
       "id": "legacy-demo-validation",
@@ -35,8 +35,44 @@
     },
     {
       "id": "asynchronous-simulator",
-      "status": "planned",
-      "enabled": false
+      "status": "implemented",
+      "enabled": true,
+      "track": "B",
+      "profile_digest": "63a5d7175d96ffdfb07b81bc7518af1f5bbc369a8f30940a394b897bb8779af6",
+      "policy_digest": "fba3015146e9ad8e33edb4a468d7ebcc6c7214a0c25930d9022c14f678c9ec9f",
+      "messages": [
+        "pacs.008.001.08",
+        "pacs.002.001.10"
+      ],
+      "roles": [
+        "sender_under_test",
+        "receiver_under_test"
+      ],
+      "scenarios": [
+        "accepted",
+        "rejected",
+        "delayed",
+        "lost",
+        "deadline",
+        "receiver"
+      ],
+      "source_version": "generic-simulator-v1",
+      "status_source_sha256": "c0c045e7f73434a30dcc064c41f5b34249f0e3e90f94d9a6931235b4aa915560",
+      "distribution_status": "local-only; unpublished",
+      "signing": false,
+      "excluded_checks": [
+        "FedNow conformance",
+        "settlement",
+        "screening",
+        "signatures",
+        "full external code-list membership"
+      ],
+      "evidence": [
+        "tests/test_phase3.py",
+        "tests/fixtures/simulator/transcripts.json",
+        "docs/reviews/phase-3-adversarial-review.md"
+      ],
+      "readiness": "native development verified; Linux resource evidence awaits Linux CI"
     },
     {
       "id": "signature-verification",

@@ -467,3 +467,22 @@ compilation before activation, publish-once snapshot files, stable store roots a
 structured CLI configuration failures. Schema release 1.0.0 bytes and metadata
 remain unchanged. Fresh installed-wheel checks now include builders and snapshots.
 Phase 3 is not started; existing service isolation and Linux evidence gates remain.
+
+## Phase 3 implementation decisions — 2026-11-21
+
+ADR-009 records the concrete local implementation. A separate simulator distribution
+uses command handlers and an immutable SnapshotReader port, one in-memory state owner,
+and two disposable child slots. A restricted standard-library HTTP/1.1 adapter is
+loopback-only; this creates no ASGI deployment or SDK server dependency. XML compilation,
+parsing, field extraction and synthetic serialization all run inside the child budget.
+The combined five-second budget is stricter than the initial separate compilation
+window; there is no compiled cache. Eight bounded transport connections supplement
+the v3 session/queue/replay limits. Copy-aware admission can reject below the XML cap.
+
+The supported ACCP/RJCT exercise subset was checked against ISO's August 2026 external
+code-set archive; provenance is packaged with the simulator without changing the
+schema distribution. Receiver outcomes require actual correlated external responses.
+Domain conventions, HTTP contracts, receipt retention/tombstones, administrator-only
+profile installation, snapshot revisions and native-platform limitations are documented
+in docs/phase-3.md and ADR-009. Linux resource-cap tests remain a release gate until
+executed on Linux; local native testing must not be presented as that evidence.

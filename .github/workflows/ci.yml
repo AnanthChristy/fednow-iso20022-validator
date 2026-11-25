@@ -33,9 +33,16 @@ jobs:
         run: |
           uv venv "$RUNNER_TEMP/wheel-check" --python ${{ matrix.python }}
           uv export --locked --no-dev --no-emit-workspace --no-hashes --output-file "$RUNNER_TEMP/runtime-requirements.txt"
-          uv pip install --python "$RUNNER_TEMP/wheel-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/*.whl
+          uv pip install --python "$RUNNER_TEMP/wheel-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/fednow_iso20022-*.whl dist/fednow_iso20022_schemas-*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_installed.py" "$GITHUB_WORKSPACE/data/samples/valid_payment.xml" "$GITHUB_WORKSPACE/tests/fixtures/generic/transfer.xml"
+      - name: Install simulator in a separate clean environment
+        shell: bash
+        run: |
+          uv venv "$RUNNER_TEMP/simulator-check" --python ${{ matrix.python }}
+          uv pip install --python "$RUNNER_TEMP/simulator-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/simulator-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_simulator_installed.py" "$GITHUB_WORKSPACE/examples/simulator"
       - name: Check repository hygiene
         run: |
           test -z "$(git ls-files '*__pycache__*' '*.pyc')"

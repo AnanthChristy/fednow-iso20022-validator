@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-11-21",
+  "source_page": "https://www.iso20022.org/catalogue/additional-content-messages/external-code-sets",
+  "source_url": "https://www.iso20022.org/sites/default/files/media/file/ExternalCodeSets_JSON.zip",
+  "publication_label": "August 2026 (v3)",
+  "archive_sha256": "8af0919378e91f719a8b949b35e23742f93d4ad80039f85b116ff630c35c0406",
+  "member": "2Q2026_externalcodesets_v3.json",
+  "member_sha256": "c0c045e7f73434a30dcc064c41f5b34249f0e3e90f94d9a6931235b4aa915560",
+  "definition": "ExternalPaymentTransactionStatus1Code",
+  "supported_subset": ["ACCP", "RJCT"],
+  "project_mapping": {"ACCP": "accepted", "RJCT": "rejected"},
+  "scope": "Generic synthetic exercise only; not FedNow finality or settlement",
+  "redistribution": "Original provenance metadata only; full external code list is not bundled"
+}

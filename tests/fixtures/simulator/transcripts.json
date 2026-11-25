@@ -1,0 +1,13 @@
+{
+  "version": "generic-simulator-v1",
+  "sender_accepted": ["run_started", "response:accepted"],
+  "sender_rejected": ["run_started", "response:rejected"],
+  "sender_delayed": ["run_started", "advance:4", "advance:1", "response:accepted"],
+  "sender_lost": ["run_started", "control:accepted", "advance:30", "deadline:unknown"],
+  "sender_deadline": ["run_started", "advance:30", "deadline:unknown"],
+  "receiver_accepted": ["run_started", "transfer", "external:ACCP", "outcome:accepted"],
+  "receiver_rejected": ["run_started", "transfer", "external:RJCT", "outcome:rejected"],
+  "receiver_missing": ["run_started", "transfer", "advance:30", "deadline:unknown"],
+  "receiver_wrong_correlation": ["run_started", "transfer", "command:correlation_mismatch", "state:waiting"],
+  "receiver_late": ["run_started", "transfer", "advance:30", "deadline:unknown", "command:late_response"]
+}

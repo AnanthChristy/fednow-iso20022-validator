@@ -7,7 +7,7 @@
 | pacs.002.001.10 | Official bytes verified, schema package 1.0.0 | [Official XSD](https://www.iso20022.org/sites/default/files/documents/messages/pacs/schemas/pacs.002.001.10.xsd) |
 | Redistribution basis | Recorded for unchanged royalty-free distribution | [Third-party notices](../THIRD_PARTY_NOTICES.md), bundled full SWIFT terms |
 | Generic golden fixtures | Independently hand-authored synthetic examples | [Fixture evidence](../tests/fixtures/generic/README.md) |
-| External status codes / simulator mappings | Not verified or implemented | Future semantic rules require versioned official code lists and definitions |
+| Simulator ACCP/RJCT subset | Verified for generic exercises on 2026-11-21 | ISO August 2026 code-set archive; exact hashes in simulator data/status-source.json; no full code-list distribution |
 | FedNow BAH/envelope/rules/timers | Not obtained or verified | Authorized current FedNow specifications required |
 | Signature policy/vectors | Not selected | Independent verifier required |
 
