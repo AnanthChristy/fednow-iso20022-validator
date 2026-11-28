@@ -1,0 +1,114 @@
+{
+  "manifest_version": 1,
+  "implementation_stage": "phase-3-local-generic-simulator",
+  "capabilities": [
+    {
+      "id": "legacy-demo-validation",
+      "status": "implemented",
+      "scope": "illustrative-schema-only",
+      "payment_submission": false,
+      "settlement": false,
+      "conformance": false
+    },
+    {
+      "id": "mock-screening-example",
+      "status": "implemented",
+      "scope": "synthetic-substring-example"
+    },
+    {
+      "id": "validation-context-contract",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "structural-demo; embedded resource limits are not hard isolation"
+    },
+    {
+      "id": "bounded-parser",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "structural-demo; embedded resource limits are not hard isolation"
+    },
+    {
+      "id": "generic-credit-transfer-v1",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "unsigned generic XSD structure; no external code membership or FedNow conformance"
+    },
+    {
+      "id": "asynchronous-simulator",
+      "status": "implemented",
+      "enabled": true,
+      "track": "B",
+      "profile_digest": "63a5d7175d96ffdfb07b81bc7518af1f5bbc369a8f30940a394b897bb8779af6",
+      "policy_digest": "fba3015146e9ad8e33edb4a468d7ebcc6c7214a0c25930d9022c14f678c9ec9f",
+      "messages": [
+        "pacs.008.001.08",
+        "pacs.002.001.10"
+      ],
+      "roles": [
+        "sender_under_test",
+        "receiver_under_test"
+      ],
+      "scenarios": [
+        "accepted",
+        "rejected",
+        "delayed",
+        "lost",
+        "deadline",
+        "receiver"
+      ],
+      "source_version": "generic-simulator-v1",
+      "status_source_sha256": "c0c045e7f73434a30dcc064c41f5b34249f0e3e90f94d9a6931235b4aa915560",
+      "distribution_status": "local-only; unpublished",
+      "signing": false,
+      "excluded_checks": [
+        "FedNow conformance",
+        "settlement",
+        "screening",
+        "signatures",
+        "full external code-list membership"
+      ],
+      "evidence": [
+        "tests/test_phase3.py",
+        "tests/fixtures/simulator/transcripts.json",
+        "docs/reviews/phase-3-adversarial-review.md"
+      ],
+      "readiness": "native development verified; Linux resource evidence awaits Linux CI"
+    },
+    {
+      "id": "signature-verification",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "signing",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "validation-http",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "fednow-connector",
+      "status": "planned",
+      "enabled": false
+    },
+    {
+      "id": "one-shot-isolated-runner",
+      "status": "implemented",
+      "enabled": true,
+      "scope": "wall-time watchdog; Linux memory cap optional and awaiting Linux evidence"
+    }
+  ],
+  "generic_targets": {
+    "messages": [
+      "pacs.008.001.08",
+      "pacs.002.001.10"
+    ],
+    "artifacts_verified": true,
+    "distribution_verified": true,
+    "distribution_basis": "Unmodified royalty-free distribution under bundled SWIFT terms; see THIRD_PARTY_NOTICES.md",
+    "schema_package": "fednow-iso20022-schemas==1.0.0"
+  }
+}

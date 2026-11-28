@@ -1,0 +1,21 @@
+{
+  "release": "1.0.0",
+  "retrieved": "2026-11-18",
+  "family": "generic-credit-transfer-v1",
+  "archive": "https://www.iso20022.org/catalogue-messages/iso-20022-messages-archive?search=pacs.008",
+  "license": "SWIFTStandards IPR Policy End-User License Agreement, September 2005",
+  "assets": {
+    "pacs.008.001.08.xsd": {
+      "sha256": "cf048155f70cacd03f1f1dfadf66cba8752be93c249c267351782fd6adb023f7",
+      "source": "https://www.iso20022.org/sites/default/files/documents/messages/pacs/schemas/pacs.008.001.08.xsd"
+    },
+    "pacs.002.001.10.xsd": {
+      "sha256": "d14da6304db5178b1afc7d8ed6cc6073e6e1a143fc79d9ba66d3246d4a654e90",
+      "source": "https://www.iso20022.org/sites/default/files/documents/messages/pacs/schemas/pacs.002.001.10.xsd"
+    },
+    "SWIFTStandards_LIC_OUT_V5_.pdf": {
+      "sha256": "07ce98e523e756121586eaec30ddc6581db44eac3462f91dcd1d04bcdb38d61e",
+      "source": "https://www.iso20022.org/sites/default/files/documents/D7/SWIFTStandards_LIC_OUT_V5_.pdf"
+    }
+  }
+}

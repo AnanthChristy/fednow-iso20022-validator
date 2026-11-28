@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fednow-iso20022-schemas"
+version = "1.0.0"
+description = "Unmodified generic ISO 20022 schemas with provenance and third-party terms"
+requires-python = ">=3.12"
+license = "LicenseRef-SWIFTStandards"
+readme = "README.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fednow_iso20022_schemas"]

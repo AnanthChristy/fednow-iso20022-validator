@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Illustrative legacy schema: NOT an ISO 20022 or FedNow schema. -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"
            targetNamespace="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"

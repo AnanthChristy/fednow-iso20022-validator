@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fednow-simulator"
+version = "0.1.0"
+description = "Local authenticated generic ISO exercise simulator; no FedNow connectivity"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["fednow-iso20022==0.1.0"]
+
+[project.scripts]
+fednow-simulator = "fednow_simulator.launcher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fednow_simulator"]
+
+[tool.uv.sources]
+fednow-iso20022 = { workspace = true }

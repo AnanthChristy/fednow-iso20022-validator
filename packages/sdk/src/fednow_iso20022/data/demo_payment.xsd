@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Illustrative legacy schema: NOT an ISO 20022 or FedNow schema. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"
+           targetNamespace="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"
+           elementFormDefault="qualified">
+
+    <xs:element name="Document" type="Document"/>
+
+    <xs:complexType name="Document">
+        <xs:sequence>
+            <xs:element name="CstmrCdtTrfInitn" type="CustomerCreditTransferInitiationV08"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CustomerCreditTransferInitiationV08">
+        <xs:sequence>
+            <xs:element name="GrpHdr" type="GroupHeader83"/>
+            <xs:element name="CdtTrfTxInf" type="CreditTransferTransactionInformation28"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="GroupHeader83">
+        <xs:sequence>
+            <xs:element name="MsgId" type="Max35Text"/>
+            <xs:element name="CreDtTm" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CreditTransferTransactionInformation28">
+        <xs:sequence>
+            <xs:element name="PmtId" type="PaymentIdentification7"/>
+            <xs:element name="Dbtr" type="PartyIdentification135"/>
+            <xs:element name="Cdtr" type="PartyIdentification135"/>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PaymentIdentification7">
+        <xs:sequence>
+            <xs:element name="InstrId" type="Max35Text"/>
+            <xs:element name="EndToEndId" type="Max35Text"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PartyIdentification135">
+        <xs:sequence>
+            <xs:element name="Nm" type="Max140Text"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ActiveOrHistoricCurrencyAndAmount">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Max140Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="140"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActiveOrHistoricCurrencyCode">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3,3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

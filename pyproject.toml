@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fednow-iso20022"
+version = "0.1.0"
+description = "Modular generic ISO structural validation SDK and illustrative demo"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["lxml>=5.3,<7", "fednow-iso20022-schemas==1.0.0"]
+
+[project.scripts]
+fednow-demo = "fednow_iso20022.cli:main"
+fednow-validate = "fednow_iso20022.generic_cli:main"
+
+[dependency-groups]
+dev = [
+    "fednow-simulator==0.1.0",
+    "build>=1.2,<2",
+    "hatchling>=1.27,<2",
+    "pytest>=8,<10",
+    "ruff>=0.9,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/sdk/src/fednow_iso20022"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.uv.workspace]
+members = ["packages/iso-schemas", "packages/simulator"]
+
+[tool.uv.sources]
+fednow-iso20022-schemas = { workspace = true }
+fednow-simulator = { workspace = true }
