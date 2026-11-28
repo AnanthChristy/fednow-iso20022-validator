@@ -486,3 +486,19 @@ Domain conventions, HTTP contracts, receipt retention/tombstones, administrator-
 profile installation, snapshot revisions and native-platform limitations are documented
 in docs/phase-3.md and ADR-009. Linux resource-cap tests remain a release gate until
 executed on Linux; local native testing must not be presented as that evidence.
+
+## Phase 4 documentation and release preparation — 2026-11-28
+
+The installation guide separates SDK-only and simulator wheel environments; bank
+engineering onboarding describes application-owned durable state and the distinct
+path to authorized FedNow work. API, generated capabilities, security reporting,
+changelog and a track-specific release checklist record supported behavior and exclusions.
+Capability generation is checked against the manifest, with runtime consistency tests.
+The simulator wheel now carries its original-code MIT license; schema bytes/releases
+are unchanged. Package candidates remain unpublished and publication requires approval.
+
+Phase 3 Ubuntu CI at 855dee4 has now passed on Python 3.12.16 and 3.13.18, including
+the cap tests and installed launcher. This supersedes that baseline's earlier pending
+Ubuntu status, not the intended-container requirement. Final Phase 4 Linux checks
+and container-specific evidence remain pending. See docs/verification.md for exact
+commit/platform scope and docs/reviews/phase-4-adversarial-review.md for review results.

@@ -53,3 +53,11 @@ simulator RLIMIT_AS tests, the Ubuntu Python 3.12/3.13 matrix, and intended-cont
 runtime evidence remain explicit release gates. No hosted CI or container success is
 claimed. The local Docker daemon was unavailable. No signing, remote deployment,
 production persistence, live participant access or settlement behavior is implemented.
+
+## Phase 4 evidence update — 2026-11-28
+
+The Phase 3 Ubuntu matrix and both Linux cap tests have since passed for 855dee4.
+This closes that commit's runner-based checks only. Final Phase 4 CI and intended
+container-runtime evidence remain pending; see docs/verification.md. The new security
+policy does not assume that private reporting is enabled or promise an unverified
+mailbox/SLA. A working private reporting channel remains a release-owner gate.

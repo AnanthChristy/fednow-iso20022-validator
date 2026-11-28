@@ -22,10 +22,11 @@ jobs:
         run: uv sync --locked --python ${{ matrix.python }}
       - name: Lint and format
         run: |
+          uv run --locked python scripts/generate_capabilities.py --check
           uv run --locked ruff check .
           uv run --locked ruff format --check .
       - name: Baseline tests
-        run: uv run --locked pytest
+        run: uv run --locked pytest -ra
       - name: Build distributions
         run: uv build --all-packages --no-build-isolation
       - name: Install wheel outside checkout
@@ -36,6 +37,7 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/wheel-check/bin/python" -r "$RUNNER_TEMP/runtime-requirements.txt" dist/fednow_iso20022-*.whl dist/fednow_iso20022_schemas-*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/scripts/check_installed.py" "$GITHUB_WORKSPACE/data/samples/valid_payment.xml" "$GITHUB_WORKSPACE/tests/fixtures/generic/transfer.xml"
+          "$RUNNER_TEMP/wheel-check/bin/python" "$GITHUB_WORKSPACE/examples/sdk_quickstart.py"
       - name: Install simulator in a separate clean environment
         shell: bash
         run: |
