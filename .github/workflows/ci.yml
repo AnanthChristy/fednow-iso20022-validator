@@ -72,7 +72,7 @@ jobs:
           echo "$base" > "$evidence/base-image.txt"
           docker build --platform linux/amd64 --build-arg "BASE_IMAGE=$base" -f containers/verification/Dockerfile -t fednow-verification .
           docker image inspect fednow-verification --format '{{.Id}} {{.Architecture}} {{.Os}}' > "$evidence/image.txt"
-          cid=$(docker create --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2g --memory-swap 2g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,size=1g --mount "type=bind,src=$evidence,dst=/evidence" fednow-verification)
+          cid=$(docker create --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2g --memory-swap 2g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=1g --tmpfs /runtime:rw,nosuid,nodev,exec,size=512m,uid=10001,gid=10001 --mount "type=bind,src=$evidence,dst=/evidence" fednow-verification)
           trap 'docker rm -f "$cid" >/dev/null' EXIT
           docker inspect "$cid" --format '{{json .HostConfig}}' > "$evidence/host-config.json"
           set +e
