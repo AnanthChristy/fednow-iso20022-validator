@@ -22,7 +22,9 @@ command to tag, merge, publish packages, change repository settings or deploy a 
       at a86362e; require matching successful checks at the final PR/release head and
       record its SHA and run URLs. See PR #2 for the final evidence update checks.
 - [ ] Before any intended-container hard-isolation claim, obtain and record the Linux
-      container-runtime evidence in [verification](verification.md). **Still pending.**
+      container-runtime evidence in [verification](verification.md). The selected Docker/Linux
+      amd64 reference passed at e8bfc3e; retain evidence and rerun at the release SHA.
+      Other deployment configurations require separate verification.
 
 ## Track A evidence
 
