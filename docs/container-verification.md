@@ -15,6 +15,8 @@ The build resolves the Python tag to a repository digest and passes that digest 
 [the verification Dockerfile](../containers/verification/Dockerfile). Each run records
 that digest; tags are deliberately refreshed for new runs, so retain the recorded
 digest when reproducing an old result. The locally built image ID is also recorded.
+The build context is `git archive HEAD`, so untracked credentials, local virtual
+environments and checkout authentication metadata cannot enter through `COPY . .`.
 Build-time downloads are allowed; execution has no external network. Runtime wheel
 installation uses previously downloaded dependencies with offline/no-index flags.
 
@@ -23,10 +25,16 @@ no-new-privileges and Docker's default seccomp filter. It has a 2 GiB aggregate 
 limit, no swap, a two-CPU quota, 128 PID limit, and a 1 GiB writable, non-executable `/tmp` tmpfs. A separate 512 MiB `/runtime`
 tmpfs permits loading native libraries for the fresh installed Python environments.
 Both tmpfs mounts consume the aggregate 2 GiB memory budget.
-Only the dedicated evidence directory is mounted writable; no host Docker socket,
+Only the dedicated container-output subdirectory is mounted writable; host-generated
+SHA/image/runtime records and the captured log remain outside the mount. The host
+revalidates the required JUnit test identities after exit. No host Docker socket,
 credentials or user directories are mounted. Loopback remains available inside the
 network namespace for the independent HTTP/SSE client exercises. The test harness
-asserts the effective cgroup and process-security settings before running tests.
+checks the effective cgroup, process-security, mount and network-interface settings
+before running tests. Gates use explicit errors, so Python optimization cannot disable
+them. Required test identities include module and name; missing, duplicate, skipped
+or failed required tests are rejected. Watchdog tests enable the 512 MiB cap on Linux
+and verify recovery while that cap is active.
 
 The full suite covers bounded validation, hostile XML, quotas, authorization,
 generation cancellation and recovery. JUnit results must show actual passes for

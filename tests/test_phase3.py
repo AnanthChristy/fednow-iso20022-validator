@@ -3,6 +3,7 @@
 import asyncio
 import base64
 import json
+import sys
 import threading
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -283,9 +284,9 @@ def test_process_timeout_recovery_and_hostile_xml():
     async def run():
         c, _, _, _ = await setup()
         work = Work("sender", TRANSFER, c.profiles, TIME, "generated", "ACCP")
-        tiny = ProcessPool(wall_seconds=0.001, development_no_memory_cap=True)
+        tiny = ProcessPool(wall_seconds=0.001, development_no_memory_cap=sys.platform != "linux")
         assert (await tiny.execute(work, tiny.cancellation())).code == "worker_timeout"
-        pool = ProcessPool(development_no_memory_cap=True)
+        pool = ProcessPool(development_no_memory_cap=sys.platform != "linux")
         assert (await pool.execute(work, pool.cancellation())).code == "valid"
         hostile = replace(work, content=b'<!DOCTYPE x SYSTEM "file:///secret"><x/>')
         assert (await pool.execute(hostile, pool.cancellation())).code == "invalid_xml"
