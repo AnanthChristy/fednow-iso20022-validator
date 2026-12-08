@@ -107,3 +107,23 @@ See [the completed Phase 3 review](reviews/phase-3-adversarial-review.md), espec
 not establish the SDK/simulator 512 MiB Linux cap, Python 3.13 compatibility, or the
 plan's intended-container hard-isolation acceptance. Those gates require Linux logs.
 No push, publication or deployment is implied by the local implementation commit.
+
+### Later evidence update — 2026-11-28
+
+Ubuntu CI for Phase 3 commit 855dee4 has since passed on Python 3.12.16 and 3.13.18,
+including both memory-cap tests and the installed simulator. The earlier pending
+statement above is historical. Final Phase 4 checks and intended Linux-container
+verification are still pending; [the current evidence record](verification.md)
+separates these scopes rather than treating a runner VM as container evidence.
+
+
+### Phase 4 Linux CI follow-up — 2026-12-07
+
+The earlier pending Phase 4 Ubuntu status is now superseded for a86362e: Python
+3.12.16 and 3.13.18 each passed 294 tests with one intentional unsupported-platform
+skip. Both Linux memory-cap tests, builds, SDK quickstart and installed environments
+passed. No CI failure required a code fix. See docs/verification.md (repository root)
+for the exact run URLs and platform scope, and PR #2 for final-head checks after this
+evidence update. Intended Linux-container verification remains pending; Ubuntu runner
+VM evidence does not establish container-specific isolation. The private security
+reporting-channel release-owner gate is also unchanged.

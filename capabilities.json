@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "implementation_stage": "phase-3-local-generic-simulator",
+  "implementation_stage": "phase-4-documentation-release-preparation",
   "capabilities": [
     {
       "id": "legacy-demo-validation",
@@ -19,13 +19,13 @@
       "id": "validation-context-contract",
       "status": "implemented",
       "enabled": true,
-      "scope": "structural-demo; embedded resource limits are not hard isolation"
+      "scope": "generic/demo structure; embedded limits are not hard isolation"
     },
     {
       "id": "bounded-parser",
       "status": "implemented",
       "enabled": true,
-      "scope": "structural-demo; embedded resource limits are not hard isolation"
+      "scope": "generic/demo structure; embedded limits are not hard isolation"
     },
     {
       "id": "generic-credit-transfer-v1",
@@ -72,7 +72,7 @@
         "tests/fixtures/simulator/transcripts.json",
         "docs/reviews/phase-3-adversarial-review.md"
       ],
-      "readiness": "native development verified; Linux resource evidence awaits Linux CI"
+      "readiness": "Phase 4 Ubuntu CI verified at a86362e; intended-container evidence pending; see docs/verification.md"
     },
     {
       "id": "signature-verification",
@@ -98,7 +98,7 @@
       "id": "one-shot-isolated-runner",
       "status": "implemented",
       "enabled": true,
-      "scope": "wall-time watchdog; Linux memory cap optional and awaiting Linux evidence"
+      "scope": "wall watchdog; Phase 4 Ubuntu memory-cap tests passed at a86362e; intended-container evidence pending"
     }
   ],
   "generic_targets": {

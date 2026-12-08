@@ -6,7 +6,7 @@ import re
 import signal
 import sys
 import tempfile
-from importlib.metadata import version
+from importlib.metadata import distribution, version
 from pathlib import Path
 
 import fednow_simulator
@@ -15,6 +15,10 @@ import fednow_simulator
 async def main():
     assert Path(fednow_simulator.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     assert version("fednow-simulator") == "0.1.0"
+    package = distribution("fednow-simulator")
+    notices = [f for f in package.files if str(f).endswith("licenses/LICENSE")]
+    assert len(notices) == 1
+    assert "MIT License" in package.locate_file(notices[0]).read_text()
     launcher = Path(sys.executable).parent / "fednow-simulator"
     examples = Path(sys.argv[1])
     with tempfile.TemporaryDirectory() as directory:
