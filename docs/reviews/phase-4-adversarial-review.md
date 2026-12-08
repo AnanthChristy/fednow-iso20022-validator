@@ -86,3 +86,15 @@ commands remain in docs/verification.md and the unchecked release checklist.
 All five findings above are addressed. No additional blocking issue was identified
 in this review. Final Phase 4 Linux CI, intended-container evidence and release-owner
 private reporting-channel verification remain open gates, not inferred passes.
+
+
+### Phase 4 Linux CI follow-up — 2026-12-07
+
+The earlier pending Phase 4 Ubuntu status is now superseded for a86362e: Python
+3.12.16 and 3.13.18 each passed 294 tests with one intentional unsupported-platform
+skip. Both Linux memory-cap tests, builds, SDK quickstart and installed environments
+passed. No CI failure required a code fix. See docs/verification.md (repository root)
+for the exact run URLs and platform scope, and PR #2 for final-head checks after this
+evidence update. Intended Linux-container verification remains pending; Ubuntu runner
+VM evidence does not establish container-specific isolation. The private security
+reporting-channel release-owner gate is also unchanged.

@@ -1,6 +1,6 @@
 # Verification evidence and pending checks
 
-Updated 2026-11-28. Passing code checks is not FedNow certification or permission to
+Updated 2026-12-07 (America/Los_Angeles). Passing code checks is not FedNow certification or permission to
 publish. Evidence applies to a specific commit/platform; do not transfer it silently
 to a later candidate or a different runtime.
 
@@ -10,7 +10,8 @@ to a later candidate or a different runtime.
 | --- | --- | --- |
 | Phase 3 native | 855dee41da676257568b6c1f2bb3ec050ecc4e74; macOS arm64, CPython 3.12.3 | 288 passed, 2 Linux-only skips; SDK/simulator wheel checks passed |
 | Phase 3 Ubuntu CI | Same commit; Ubuntu 26.04 runner image 20261122.9.1, x64; CPython 3.12.16 and 3.13.18 | Each job: 289 passed, 1 intentional unsupported-platform-check skip; builds and both wheel environments passed |
-| Phase 4 candidate | Working tree based on that commit; macOS 26.6.2 build 25G83, arm64; CPython 3.12.3 | 293 passed, 2 Linux-only skips; lint, format, builds, fresh SDK/simulator wheel checks and SDK quickstart passed; Phase 4 Linux evidence pending |
+| Phase 4 candidate | `a86362edd36e08427146968a01ad2408180dcb51`; macOS 26.6.2 build 25G83, arm64; CPython 3.12.3 | 293 passed, 2 Linux-only skips; lint, format, builds, fresh SDK/simulator wheel checks and SDK quickstart passed; Linux evidence below |
+| Phase 4 Ubuntu CI | `a86362edd36e08427146968a01ad2408180dcb51`; Ubuntu 26.04 image 20261129.15.1, x64; CPython 3.12.16 and 3.13.18 | Each job: 294 passed, 1 intentional unsupported-platform-check skip; lint, documentation gates, builds, SDK quickstart and both installed environments passed |
 
 The [reviewed GitHub Actions run](https://github.com/AnanthChristy/fednow-iso20022-validator/actions/runs/46184149095)
 contains the Ubuntu matrix and installed launcher logs. The sole Linux skip is the
@@ -25,10 +26,23 @@ simulator 0.1.0. `uv.lock` records full resolution. Runtime library bounds in pa
 metadata are broader than this tested lock; arbitrary later resolutions are not
 covered by this evidence. Python >=3.12 metadata is not proof of every later Python.
 
-## Still pending on Linux
+## Phase 4 Linux evidence
 
-- Run the full Ubuntu Python 3.12/3.13 matrix on the **final Phase 4 commit**, including
-  the new documentation gates and SDK quickstart. Prior commit success is not enough.
+The [push run](https://github.com/AnanthChristy/fednow-iso20022-validator/actions/runs/48009014120)
+verified a86362e directly; the [PR run](https://github.com/AnanthChristy/fednow-iso20022-validator/actions/runs/48009049057)
+also passed against main's merge preview. Both SDK and simulator Linux memory-cap
+allocation/recovery tests ran and passed. The only skip is the negative unsupported-
+platform check, which intentionally does not apply on Linux. There were no CI failures.
+Logs use 2026-12-08 UTC, corresponding to 2026-12-07 in America/Los_Angeles.
+
+This evidence update is a later documentation commit. Its exact final-head CI results
+are recorded in [PR #2](https://github.com/AnanthChristy/fednow-iso20022-validator/pull/2)
+and GitHub checks; a86362e evidence alone does not validate later changes.
+
+## Remaining Linux verification gates
+
+- Require successful Ubuntu Python 3.12/3.13 checks at the final PR head before merge
+  or release; record the exact head and run URLs in the PR. Repeat after any new commit.
 - Run the supported workload and memory/watchdog tests in the **intended Linux container
   runtime** and record its image digest, architecture, kernel, Python and limits.
   GitHub's Ubuntu VM runner is not container-specific evidence. No such container

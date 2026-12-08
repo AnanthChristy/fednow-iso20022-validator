@@ -18,8 +18,9 @@ command to tag, merge, publish packages, change repository settings or deploy a 
       documentation and all exclusions. Review open findings and security reports.
 - [ ] Run generated-document checks, lint, formatting and full tests at the candidate SHA.
       Record all skips by name/reason; do not use passing counts to conceal missing gates.
-- [ ] Run final-candidate Ubuntu Python 3.12/3.13 CI. Phase 3 CI success is already recorded,
-      but **Phase 4 final-commit Linux verification remains pending**.
+- [ ] Run final-candidate Ubuntu Python 3.12/3.13 CI. Phase 4 CI passed
+      at a86362e; require matching successful checks at the final PR/release head and
+      record its SHA and run URLs. See PR #2 for the final evidence update checks.
 - [ ] Before any intended-container hard-isolation claim, obtain and record the Linux
       container-runtime evidence in [verification](verification.md). **Still pending.**
 

@@ -72,7 +72,7 @@
         "tests/fixtures/simulator/transcripts.json",
         "docs/reviews/phase-3-adversarial-review.md"
       ],
-      "readiness": "Phase 3 Ubuntu CI verified at 855dee4; final Phase 4 Linux and intended-container evidence pending"
+      "readiness": "Phase 4 Ubuntu CI verified at a86362e; intended-container evidence pending; see docs/verification.md"
     },
     {
       "id": "signature-verification",
@@ -98,7 +98,7 @@
       "id": "one-shot-isolated-runner",
       "status": "implemented",
       "enabled": true,
-      "scope": "wall watchdog; Phase 3 Ubuntu memory-cap tests passed; final candidate/container evidence pending"
+      "scope": "wall watchdog; Phase 4 Ubuntu memory-cap tests passed at a86362e; intended-container evidence pending"
     }
   ],
   "generic_targets": {

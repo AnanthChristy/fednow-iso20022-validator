@@ -48,8 +48,8 @@ uses explicit Decimal, IDs/time and profile/policy digests, with a main guard fo
 
 The generic CLI emits JSON and exits 0 only for `valid_for_scope`; 1 indicates a
 non-success result and 2 a usage error. Embedded validation has no hard CPU/memory
-ceiling. Linux memory caps and native-development opt-outs are distinct. The Phase 3
-Ubuntu matrix passed, but final Phase 4 CI and intended-container evidence remain
+ceiling. Linux memory caps and native-development opt-outs are distinct. Phase 4
+Ubuntu Python 3.12/3.13 CI passed at a86362e. Intended-container verification remains
 pending; [verification](docs/verification.md) records precise commit/platform scope.
 
 ## Design, compatibility and notices
