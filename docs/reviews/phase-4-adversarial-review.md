@@ -98,3 +98,15 @@ for the exact run URLs and platform scope, and PR #2 for final-head checks after
 evidence update. Intended Linux-container verification remains pending; Ubuntu runner
 VM evidence does not establish container-specific isolation. The private security
 reporting-channel release-owner gate is also unchanged.
+
+
+### Container verification follow-up — 2026-12-07
+
+The earlier pending container status is superseded for the user-selected Docker/Linux
+amd64 reference at e8bfc3e. Python 3.12/3.13 each passed 294 tests with one intentional
+unsupported-platform skip, including mandatory memory/watchdog/recovery tests and
+fresh installed-wheel exercises. The initial noexec temporary-mount harness issue
+was fixed without relaxing application isolation limits. Exact evidence and scope
+are recorded in docs/verification.md and docs/container-verification.md at repository
+root. PR #3 contains the follow-up because PR #2 was already merged. Different runtime
+configurations and release-owner private reporting/support decisions remain separate.

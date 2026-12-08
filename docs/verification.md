@@ -43,10 +43,10 @@ and GitHub checks; a86362e evidence alone does not validate later changes.
 
 - Require successful Ubuntu Python 3.12/3.13 checks at the final PR head before merge
   or release; record the exact head and run URLs in the PR. Repeat after any new commit.
-- Run the supported workload and memory/watchdog tests in the **intended Linux container
-  runtime** and record its image digest, architecture, kernel, Python and limits.
-  GitHub's Ubuntu VM runner is not container-specific evidence. No such container
-  verification has been obtained; the local Docker daemon was unavailable.
+- The selected Docker/Linux amd64 reference passed the container workload and
+  memory/watchdog checks described below. Require the same container jobs at the
+  release SHA. Other runtimes/configurations remain unverified; VM-only checks
+  must not substitute for the container jobs.
 - Repeat these gates for a release candidate if any runtime code, dependency, profile,
   packaging or execution configuration changes. Native macOS tests still skip the two
   Linux-only cap tests and provide no equivalent hard memory ceiling.
@@ -85,3 +85,37 @@ resolved versions, command logs, skips, artifact SHA-256 hashes and relevant CI 
 Do not describe a wheel install on a previously provisioned host as a brand-new OS
 installation. Do not export real XML, credentials or restricted specifications into
 logs or evidence. The [release checklist](release-checklist.md) records approval gates.
+
+
+## Completed Docker/Linux amd64 reference — 2026-12-07
+
+The user selected Docker/Linux amd64 as the intended reference. At
+`e8bfc3e18db278431a4cde2ff8cd7693c2f3ac25`, both the
+[push run](https://github.com/AnanthChristy/fednow-iso20022-validator/actions/runs/48010810425)
+and [PR run](https://github.com/AnanthChristy/fednow-iso20022-validator/actions/runs/48010820152)
+passed all Ubuntu and container jobs. Each container recorded **294 passed, 1 skipped**;
+the skip is only the negative unsupported-platform check. All six mandatory memory,
+watchdog, recovery and child-reaping tests actually passed, followed by independent
+installed SDK/simulator checks. Both containers exited zero without an OOM kill.
+
+Environment: Docker 29.4.2 / runc 1.5.3, Linux kernel 7.0.0-1020-azure, x86_64,
+Debian bookworm slim, CPython 3.12.16 and 3.13.18. Enforced limits: cgroup v2 2 GiB,
+zero swap, two CPUs, 128 PIDs; UID 10001, zero effective capabilities, seccomp and
+no-new-privileges. Root filesystem read-only, external network disabled. Exact base
+image digests, built image IDs, artifact hashes and per-environment records are in
+[the evidence manifest](evidence/linux-container-2026-12-07.json).
+
+The initial run found a harness error: native lxml libraries could not load from
+Docker's non-executable `/tmp` mount. Fixed by keeping `/tmp` non-executable and
+using a separate bounded `/runtime` mount for installed environments. No application
+isolation limit was relaxed. See [the reproduction guide](container-verification.md).
+
+This evidence-only follow-up is a later commit; [PR #3](https://github.com/AnanthChristy/fednow-iso20022-validator/pull/3)
+records checks at its final head. PR #2 was already merged, so its discussion links
+to this follow-up rather than claiming its merged source contains the new jobs.
+
+No runtime choice remains open for the selected reference. Before release, the owner
+still needs to confirm a working private security-report channel, support/release
+ownership and approval of exact artifacts. Retain Actions evidence before its 30-day
+expiry. Different deployment targets, sustained load/SLA claims and whole-container
+OOM recovery are outside this verification's scope.

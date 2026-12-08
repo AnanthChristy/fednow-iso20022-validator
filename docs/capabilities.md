@@ -11,12 +11,12 @@ Implemented means code is present, not certification or release approval. See [v
 | validation-context-contract | implemented | true | generic/demo structure; embedded limits are not hard isolation |
 | bounded-parser | implemented | true | generic/demo structure; embedded limits are not hard isolation |
 | generic-credit-transfer-v1 | implemented | true | unsigned generic XSD structure; no external code membership or FedNow conformance |
-| asynchronous-simulator | implemented | true | Phase 4 Ubuntu CI verified at a86362e; intended-container evidence pending; see docs/verification.md |
+| asynchronous-simulator | implemented | true | Phase 4 Ubuntu CI verified at a86362e; Docker/Linux amd64 reference passed at e8bfc3e; see docs/verification.md |
 | signature-verification | planned | false | Not implemented |
 | signing | planned | false | Not implemented |
 | validation-http | planned | false | Not implemented |
 | fednow-connector | planned | false | Not implemented |
-| one-shot-isolated-runner | implemented | true | wall watchdog; Phase 4 Ubuntu memory-cap tests passed at a86362e; intended-container evidence pending |
+| one-shot-isolated-runner | implemented | true | wall watchdog; Phase 4 Ubuntu memory-cap tests passed at a86362e; Docker/Linux amd64 reference passed at e8bfc3e |
 
 Generic message versions: `pacs.008.001.08`, `pacs.002.001.10`.
 

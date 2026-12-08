@@ -269,15 +269,19 @@ def test_worker_timeout_crash_cleanup_and_recovery():
     import multiprocessing
     import time
 
+    memory = 512 * 1024 * 1024 if sys.platform == "linux" else None
     p = demo_profile()
     before = {c.pid for c in multiprocessing.active_children()}
     start = time.monotonic()
-    result = _execute(_hang, SAMPLE, p, context(p), Limits(), ExecutionBudget(0.15))
+    result = _execute(_hang, SAMPLE, p, context(p), Limits(), ExecutionBudget(0.15, memory))
     assert Code.WORKER_TIMEOUT in codes(result)
     assert time.monotonic() - start < 3
-    result = _execute(_crash, SAMPLE, p, context(p), Limits(), ExecutionBudget(3))
+    result = _execute(_crash, SAMPLE, p, context(p), Limits(), ExecutionBudget(3, memory))
     assert Code.WORKER_FAILED in codes(result)
-    assert validate_isolated(SAMPLE, p, context(p)).outcome == Outcome.VALID
+    assert (
+        validate_isolated(SAMPLE, p, context(p), budget=ExecutionBudget(5, memory)).outcome
+        == Outcome.VALID
+    )
     assert {c.pid for c in multiprocessing.active_children()} == before
 
 
