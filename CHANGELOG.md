@@ -1,27 +1,62 @@
 # Changelog
 
-## Unreleased — Phase 4 candidate (2026-11-28)
+## First release candidate — RC1 (2026-12-10, unpublished)
 
-- Add separate SDK/simulator installation paths, runnable SDK quickstart, bank engineering
-  onboarding, API reference, security reporting policy and a gated release checklist.
-- Generate capability documentation from the manifest and check runtime agreement,
-  exclusions, local documentation links and installed quickstart execution in CI.
-- Record successful Phase 3 Ubuntu CI at 855dee4, while retaining final Phase 4 Linux
-  and intended-container evidence as pending. This is not a package release.
+Candidate bundle: `fednow-iso20022` **0.1.0**, `fednow-iso20022-schemas` **1.0.0**,
+and `fednow-simulator` **0.1.0**. RC1 labels this review bundle; package versions do
+not contain a prerelease suffix. Nothing has been published or tagged. Publication
+requires separate approval of the exact files and destination.
 
-## Unreleased — Phase 0–3 baseline (855dee4)
+### SDK 0.1.0
 
-- Replace misleading integration claims with scoped generic ISO validation outcomes.
-- Add modular contracts, bounded parsing, private schema resolution and isolated workers.
-- Add separate unchanged ISO schema distribution 1.0.0, provenance/licensing evidence,
-  generic profiles, deterministic builders and immutable administrator-owned snapshots.
-- Add separate local simulator candidate 0.1.0 with authenticated HTTP/SSE, lightweight
-  CQRS, bounded workers, virtual clocks, idempotency, replay and independent clients.
-- Fix adversarial-review findings through Phase 3; record platform evidence and limits.
+- Add immutable validation contracts and scoped `valid_for_scope` results with explicit
+  exclusions, bounded XML parsing, private schema resolution and controlled errors.
+- Add a one-shot process runner with watchdog, cleanup/recovery and Linux address-space
+  limits. Embedded validation retains weaker resource guarantees.
+- Add generic pacs.008.001.08/pacs.002.001.10 profiles, deterministic builders,
+  immutable snapshots and administrator-controlled atomic activation.
+- Provide JSON CLI commands, SDK-only installation guidance and a runnable quickstart.
 
-Compatibility notes: legacy src/validator.py and src/compliance.py imports were retired.
-The documented main.py demo invocation remains; it validates only the illustrative
-schema. New integrations should use the package APIs and explicit generic profiles.
-The SDK candidate is 0.1.0; these version numbers do not imply publication or stable
-production compatibility. No signing, screening, standalone validation HTTP service,
-FedNow connectivity, persistence or settlement capability has been released.
+### Schemas 1.0.0
+
+- Package unchanged official generic pacs.008.001.08 and pacs.002.001.10 XSDs in a
+  separately versioned distribution, with exact hashes, provenance and the full
+  SWIFTStandards license. The SDK pins this exact schema package version.
+- Include original reader-code MIT terms separately from the third-party schema terms.
+  Message versions, package version and profile digest are distinct identifiers.
+
+### Simulator 0.1.0
+
+- Add an authenticated, loopback-only local simulator with lightweight CQRS, immutable
+  query snapshots, bounded workers, virtual clocks, replay, idempotency and generation
+  cancellation barriers.
+- Exercise sender and receiver flows through independent HTTP/SSE clients, including
+  real synthetic receiver responses, expiry, quotas, shutdown and recovery.
+- Include the original-code MIT license and package-specific usage/limitation guidance.
+
+### Verification and guidance
+
+- Complete bank-engineering onboarding guidance, API reference, generated capability
+  documentation, security policy, adversarial reviews and a release checklist.
+- Verify Ubuntu Python 3.12/3.13 and the selected Docker/Linux amd64 reference with
+  effective memory/CPU/PID limits, non-root identity, read-only root, loopback-only
+  networking, dropped capabilities, seccomp and no-new-privileges.
+- Separate container output from host evidence, reject missing/skipped required
+  isolation checks and test watchdog recovery with the Linux memory cap enabled.
+- Final candidate results, exact source commit and artifact hashes are recorded in
+  the RC1 bundle; earlier CI evidence applies only to its recorded commit.
+
+### Compatibility and known limits
+
+Legacy `src/validator.py` and `src/compliance.py` imports are retired. `main.py` remains
+an illustrative demo, not an official-schema integration API. New consumers should
+use package APIs with explicit profiles; retain pinned snapshots during upgrades.
+The simulator is single-owner, in-memory and synthetic-only; restart loses sessions,
+events and receipts. No stable production support lifetime or response SLA is promised.
+
+This release does not provide FedNow connectivity/certification, payment settlement,
+signature verification, screening, production persistence, external-code-list or FedNow
+usage-rule conformance. Generic XSD success is not bank onboarding approval or a ledger
+posting decision. Windows, other container configurations, sustained-load SLAs and
+whole-container OOM recovery are unverified. No claims extend beyond the recorded
+reference environments and scoped checks.

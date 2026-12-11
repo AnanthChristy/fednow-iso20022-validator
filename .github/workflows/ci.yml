@@ -31,6 +31,8 @@ jobs:
         run: uv run --locked pytest -ra
       - name: Build distributions
         run: uv build --all-packages --no-build-isolation
+      - name: Inspect release artifacts
+        run: uv run --locked python scripts/check_release_artifacts.py dist
       - name: Install wheel outside checkout
         shell: bash
         run: |
