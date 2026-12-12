@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "fednow-simulator"
 version = "0.1.0"
 description = "Local authenticated generic ISO exercise simulator; no FedNow connectivity"
+readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = ["fednow-iso20022==0.1.0"]

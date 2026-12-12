@@ -17,3 +17,8 @@ cd /tmp
 /runtime/sdk/bin/python /opt/repo/scripts/check_installed.py /opt/repo/data/samples/valid_payment.xml /opt/repo/tests/fixtures/generic/transfer.xml
 /runtime/sdk/bin/python /opt/repo/examples/sdk_quickstart.py
 /runtime/simulator/bin/python /opt/repo/scripts/check_simulator_installed.py /opt/repo/examples/simulator
+
+# Retain the exact wheels/sdists exercised by this candidate run.
+mkdir -p /evidence/dist
+cp /opt/repo/dist/* /evidence/dist/
+python /opt/repo/scripts/check_release_artifacts.py /evidence/dist > /evidence/artifact-inspection.json
